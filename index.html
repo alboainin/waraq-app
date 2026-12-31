@@ -3,68 +3,336 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Waraq | ورق</title>
-  <meta name="description" content="Handwritten notes and an AI tutor for iPad and iPhone, in English and Arabic. Support, privacy and terms." />
+  <title data-ar="ورق: دفتر بخط يدك ومعلّم يشرح لك على الصفحة">Waraq: handwritten notes with a tutor that draws on your page</title>
+  <meta name="description" content="Stuck on a step? Circle it. Waraq is a handwriting notebook for iPad and iPhone with an AI tutor that draws the explanation on your page, in English and Saudi Arabic." />
   <link rel="canonical" href="https://waraq.alboainin.com/" />
+  <link rel="alternate" hreflang="en" href="https://waraq.alboainin.com/#en" />
+  <link rel="alternate" hreflang="ar" href="https://waraq.alboainin.com/#ar" />
+  <link rel="alternate" hreflang="x-default" href="https://waraq.alboainin.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Waraq" />
+  <meta property="og:url" content="https://waraq.alboainin.com/" />
+  <meta property="og:title" content="Stuck? Circle it." />
+  <meta property="og:description" content="A handwriting notebook for iPad and iPhone with an AI tutor that draws each step right on your page." />
+  <meta property="og:image" content="https://waraq.alboainin.com/assets/social.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The words “Stuck? Circle it.” with a purple ink loop, above a page of notes in Waraq" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_SA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF9F7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C1D21" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="apple-touch-icon" href="assets/icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/sheet.css" />
+  <script src="assets/sheet.js" defer></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/home.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="ar" lang="ar">انتقل إلى المحتوى</span></a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32" />Waraq <span lang="ar">ورق</span></a>
-      <nav aria-label="Main">
-        <a href="#en">English</a>
-        <a href="#ar"><span lang="ar" dir="rtl">العربية</span></a>
-        <a href="privacy/">Privacy</a>
-        <a href="terms/">Terms</a>
-        <a href="support/">Support</a>
-      </nav>
+      <a class="brand" data-l="en" href="./"><img src="assets/icon.png" alt="" width="34" height="34" />Waraq</a>
+      <a class="brand" data-l="ar" lang="ar" href="./#ar"><img src="assets/icon.png" alt="" width="34" height="34" />ورق</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="sr" data-l="en">Menu</span><span class="sr" data-l="ar" lang="ar">القائمة</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16" /><path d="M4 16h16" /></svg>
+      </button>
+      <div class="menu" id="menu">
+        <nav data-l="en" aria-label="Main">
+          <a href="#explains">How it works</a>
+          <a href="#plans">Plans</a>
+          <a href="#questions">Questions</a>
+          <a href="support/">Support</a>
+        </nav>
+        <nav data-l="ar" lang="ar" dir="rtl" aria-label="الرئيسية">
+          <a href="#ar-explains">كيف يشتغل</a>
+          <a href="#ar-plans">الباقات</a>
+          <a href="#ar-questions">أسئلة</a>
+          <a href="support/#ar">الدعم</a>
+        </nav>
+        <fieldset class="theme">
+          <legend class="sr"><span data-l="en">Appearance</span><span data-l="ar" lang="ar">المظهر</span></legend>
+          <label><input type="radio" name="theme" value="light" /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4" /></svg><span class="sr" data-l="en">Light</span><span class="sr" data-l="ar" lang="ar">فاتح</span></label>
+          <label><input type="radio" name="theme" value="dark" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg><span class="sr" data-l="en">Dark</span><span class="sr" data-l="ar" lang="ar">داكن</span></label>
+          <label><input type="radio" name="theme" value="auto" checked /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor" /></svg><span class="sr" data-l="en">Auto</span><span class="sr" data-l="ar" lang="ar">تلقائي</span></label>
+        </fieldset>
+      </div>
+      <a class="lang" data-l="en" href="#ar" lang="ar" hreflang="ar">العربية</a>
+      <a class="lang" data-l="ar" href="#en" lang="en" hreflang="en">English</a>
     </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <div class="wrap">
-        <div>
-          <img class="icon" src="assets/icon.png" alt="" width="88" height="88" />
-          <h1>Waraq <span lang="ar">ورق</span></h1>
-          <p>Handwritten notes and an AI tutor that draws the explanation on your page.</p>
-          <p lang="ar" dir="rtl">دفاتر بخط يدك، ومعلّم ذكي يرسم لك الشرح على الصفحة نفسها.</p>
+  <main id="main" tabindex="-1">
+    <div id="en" data-l="en" lang="en" dir="ltr">
+      <section class="scene sand hero">
+        <div class="wrap">
+          <h1>Stuck? <span class="key">Circle it.</span></h1>
+          <div class="intro">
+            <p class="lede">Waraq is a handwriting notebook for iPad and iPhone. Its AI tutor draws each step right on your page.</p>
+            <p class="act"><button class="button try" type="button">Try the pen</button> <span class="store">Coming soon to the App Store</span></p>
+          </div>
+          <waraq-sheet id="sheet" lang="en"><noscript><picture><source media="(max-width: 759px)" srcset="assets/sheet-tall-en.webp" width="788" height="1254" /><img src="assets/sheet-wide-en.webp" width="1515" height="922" alt="Handwritten notes. Beside the derivative 2x a student wrote: how? Waraq drew the curve x squared, its tangent at x = 1 with slope 2, and the steps to 2x." /></picture></noscript></waraq-sheet>
         </div>
-        <figure class="sheet">
-          <img src="assets/lesson.png" alt="A handwritten Waraq lesson: the graph of x squared beside the steps showing that its derivative is 2x, with 2x circled" width="1458" height="892" />
-          <figcaption>The offline derivatives lesson, as Waraq draws it.</figcaption>
-        </figure>
-      </div>
+      </section>
+
+      <section id="explains" class="scene sand runs-off">
+        <div class="wrap">
+          <h2>Waraq explains <span class="key">on your page</span></h2>
+          <p class="lede">Circle a line in your notes and ask. The steps appear beside your own work, one at a time. Ask for a simpler version, or try the next step yourself and have it checked.</p>
+          <div class="ipad"><picture><source media="(max-width: 620px)" srcset="assets/app-step-en.webp" width="1000" height="559" /><img src="assets/app-answer-en.webp" srcset="assets/app-answer-en-s.webp 1100w, assets/app-answer-en.webp 2200w" sizes="(max-width: 860px) 860px, (max-width: 1200px) 94vw, 1124px" width="2200" height="1311" alt="Waraq on iPad. Below a handwritten derivative marked “how??”, Waraq has drawn the graph of x squared and the steps that lead to 2x." loading="lazy" /></picture></div>
+        </div>
+      </section>
+
+      <section id="slides" class="scene">
+        <div class="wrap">
+          <h2>Write on <span class="key">your slides</span></h2>
+          <p class="lede">Bring in a PDF or a PowerPoint and write straight on it. Mark what matters and work the example underneath. On iPad you can keep a second notebook open beside it.</p>
+          <div class="slide"><picture><source media="(max-width: 700px)" srcset="assets/app-slides-phone-en.webp" width="1000" height="961" /><img src="assets/app-slides-en.webp" srcset="assets/app-slides-en-s.webp 900w, assets/app-slides-en.webp 1800w" sizes="(max-width: 860px) 760px, 90vw" width="1800" height="928" alt="A lecture slide on projectile motion with handwriting on top: one term circled, one highlighted, and the numbers worked out below." loading="lazy" /></picture></div>
+        </div>
+      </section>
+
+      <section id="practice" class="scene">
+        <div class="wrap">
+          <h2>Quiz yourself <span class="key">on your notes</span></h2>
+          <div class="practice">
+            <p class="lede">Get a question on the page you just wrote, make flashcards for later, or swap places and teach the idea back to Waraq.</p>
+            <details class="card">
+              <summary><span>If <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup>, how steep is the tangent at <i>x</i> = 3?</span></summary>
+              <p>6. The derivative is 2<i>x</i>, and 2 × 3 = 6.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="arabic" class="scene sand">
+        <div class="wrap">
+          <h2>At home <span class="key">in Arabic</span></h2>
+          <p class="lede">The whole app turns right to left, and Waraq explains in Saudi Arabic or in English. Equations still read left to right, the way you write them.</p>
+          <div class="pages">
+            <img src="assets/app-page-en.webp" srcset="assets/app-page-en-s.webp 750w, assets/app-page-en.webp 1500w" sizes="(max-width: 860px) 88vw, 770px" width="1500" height="699" alt="A page of handwritten notes on derivatives in English, with one step circled." loading="lazy" />
+            <img src="assets/app-page-ar.webp" srcset="assets/app-page-ar-s.webp 750w, assets/app-page-ar.webp 1500w" sizes="(max-width: 860px) 88vw, 770px" width="1500" height="699" alt="The same page in Arabic, laid out from right to left." loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <section id="plans" class="scene">
+        <div class="wrap">
+          <h2>Start <span class="key">for free</span></h2>
+          <div class="offer">
+            <div>
+              <h3>Free</h3>
+              <p>3 boards, 2 imported files of up to 15 pages each, and 100 credits a month for the AI tutor.</p>
+              <p>You can also try local notes and sample replies offline, without an account.</p>
+            </div>
+            <div>
+              <h3>When you need more</h3>
+              <dl class="price">
+                <dt>Student <span>600 credits a month</span></dt><dd>$4.99 a month</dd>
+                <dt>Pro <span>1,200 credits a month</span></dt><dd>$7.99 a month<br />or $49.99 a year</dd>
+              </dl>
+              <p>Every paid plan drops the limits on boards and imported files, takes files of up to 200 pages, and syncs up to 10 GB.</p>
+              <p class="small">These are US prices. Prices vary by country, and Apple shows yours before you pay.</p>
+            </div>
+            <div class="credits">
+              <div>
+                <h3>What a credit buys</h3>
+                <p>Writing never uses credits. If yours run out, you still get short written answers every day: 20 on paid plans, 5 on the free one.</p>
+                <p class="small">Monthly credits don’t roll over, and fair-use limits apply to them. You can add 200 credits for $2.99 or 600 for $6.99. Those never expire.</p>
+              </div>
+              <dl class="costs">
+                <dt>1</dt><dd>a quick answer</dd>
+                <dt>5</dt><dd>a quiz, or a check of what you teach back</dd>
+                <dt>10</dt><dd>a step-by-step explanation, or a minute of AI voice</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="questions" class="scene">
+        <div class="wrap">
+          <h2>Before you ask</h2>
+          <div class="asked">
+            <details>
+              <summary>When can I get it?</summary>
+              <p>Waraq isn’t on the App Store yet. It needs an iPad or iPhone with iOS or iPadOS 18 or later.</p>
+            </details>
+            <details>
+              <summary>What works offline?</summary>
+              <p>You can try local notes and sample replies offline. Cloud accounts and AI are for people aged 18 or older. AI needs your permission and an internet connection.</p>
+            </details>
+            <details>
+              <summary>What gets sent when I ask?</summary>
+              <p>Your notebooks are stored on your device. When you allow cloud AI and ask something, your question and the study context it needs go to Google’s Gemini service. That can include the part of the page you selected. Waraq doesn’t sell your study material. The <a href="privacy/">Privacy Policy</a> has the details.</p>
+            </details>
+            <details>
+              <summary>Can Waraq be wrong?</summary>
+              <p>Yes. AI makes mistakes, so check important work against your textbook or instructor. Waraq can run a numerical check on some expressions and show its sources when it searches the web.</p>
+            </details>
+          </div>
+          <p>Something else? <a href="support/">Support</a> covers files, billing and accounts.</p>
+        </div>
+      </section>
+
+      <section class="scene sand closing runs-off">
+        <div class="wrap">
+          <div class="words">
+            <h2>See you <span class="key">on the page</span></h2>
+            <p class="lede">Waraq, for iPad and iPhone.</p>
+            <span class="store">Coming soon to the App Store</span>
+          </div>
+          <div class="iphone"><img src="assets/app-phone-en.webp" srcset="assets/app-phone-en-s.webp 360w, assets/app-phone-en.webp 720w" sizes="320px" width="720" height="1091" alt="Waraq on iPhone: one step of a derivative circled in purple, with Ask, Explain and Check above it." loading="lazy" /></div>
+        </div>
+      </section>
     </div>
 
-    <section id="en" class="wrap home" lang="en" dir="ltr">
-      <h2>Notes, slides and practice in one notebook</h2>
-      <p>Write on a PDF, sketch a diagram or circle the part you want to understand. Waraq explains it in English or Saudi Arabic, on iPad and iPhone. You can try the offline demo without an account.</p>
-      <ul class="links">
-        <li><a href="support/"><strong>Support</strong><span>Answers to common questions, and how to reach us</span></a></li>
-        <li><a href="privacy/"><strong>Privacy Policy</strong><span>What Waraq uses, where it goes and how to delete it</span></a></li>
-        <li><a href="terms/"><strong>Terms of Service</strong><span>Subscriptions, AI accuracy and your responsibilities</span></a></li>
-      </ul>
-    </section>
+    <div id="ar" data-l="ar" lang="ar-SA" dir="rtl">
+      <section class="scene sand hero">
+        <div class="wrap">
+          <h1>وقفت عند خطوة؟ <span class="key">حوّط عليها.</span></h1>
+          <div class="intro">
+            <p class="lede">ورق دفتر تكتب فيه بخط يدك على الآيباد والآيفون، ومعلّمه الذكي يرسم لك الشرح خطوة بخطوة على نفس الصفحة.</p>
+            <p class="act"><button class="button try" type="button">جرّب القلم</button> <span class="store">قريباً على <bdi>App Store</bdi></span></p>
+          </div>
+          <waraq-sheet id="ar-sheet" lang="ar"><noscript><picture><source media="(max-width: 759px)" srcset="assets/sheet-tall-ar.webp" width="788" height="1254" /><img src="assets/sheet-wide-ar.webp" width="1515" height="922" alt="ملاحظات بخط اليد. كتب طالب «كيف؟؟» بجانب المشتقة 2x، ورسم ورق منحنى x تربيع ومماسه عند x = 1 بميل 2، ثم خطوات الوصول إلى 2x." /></picture></noscript></waraq-sheet>
+        </div>
+      </section>
 
-    <section id="ar" class="wrap home" lang="ar-SA" dir="rtl">
-      <h2>ملاحظاتك وشرائحك وتمارينك في دفتر واحد</h2>
-      <p>اكتب على ملف PDF، أو ارسم فكرتك، أو حدّد الجزء الذي تريد فهمه. يشرحه لك ورق باللهجة السعودية أو بالإنجليزية على iPad وiPhone. ويمكنك استخدام التجربة المحلية بدون حساب.</p>
-      <ul class="links">
-        <li><a href="support/#ar"><strong>الدعم</strong><span>إجابات الأسئلة الشائعة وطرق التواصل معنا</span></a></li>
-        <li><a href="privacy/#ar"><strong>سياسة الخصوصية</strong><span>ما يستخدمه ورق من بياناتك وأين تُرسل وكيف تحذفها</span></a></li>
-        <li><a href="terms/#ar"><strong>شروط الاستخدام</strong><span>الاشتراكات ودقة الذكاء الاصطناعي ومسؤولياتك</span></a></li>
-      </ul>
-    </section>
+      <section id="ar-explains" class="scene sand runs-off">
+        <div class="wrap">
+          <h2>ورق يشرح لك <span class="key">على صفحتك</span></h2>
+          <p class="lede">حوّط على السطر اللي وقفت عنده واسأل. تطلع لك الخطوات جنب حلّك، وحدة وحدة. اطلب شرح أبسط، أو جرّب الخطوة الجاية بنفسك وخلّ ورق يتحقق منها.</p>
+          <div class="ipad"><picture><source media="(max-width: 620px)" srcset="assets/app-step-ar.webp" width="1000" height="559" /><img src="assets/app-answer-ar.webp" srcset="assets/app-answer-ar-s.webp 1100w, assets/app-answer-ar.webp 2200w" sizes="(max-width: 860px) 860px, (max-width: 1200px) 94vw, 1124px" width="2200" height="1311" alt="ورق على iPad. تحت حل مشتقة بخط اليد وعليها سؤال «ليش؟»، رسم ورق منحنى x تربيع والمماس وخطوات الشرح." loading="lazy" /></picture></div>
+        </div>
+      </section>
+
+      <section id="ar-slides" class="scene">
+        <div class="wrap">
+          <h2>اكتب على <span class="key">سلايدات المحاضرة</span></h2>
+          <p class="lede">افتح ملف PDF أو PowerPoint واكتب عليه على طول. ظلّل المهم وحلّ المثال تحته. وعلى الآيباد تقدر تفتح دفتر ثاني جنبه.</p>
+          <div class="slide"><picture><source media="(max-width: 700px)" srcset="assets/app-slides-phone-ar.webp" width="1000" height="1000" /><img src="assets/app-slides-ar.webp" srcset="assets/app-slides-ar-s.webp 900w, assets/app-slides-ar.webp 1800w" sizes="(max-width: 860px) 760px, 90vw" width="1800" height="928" alt="شريحة محاضرة عن حركة المقذوفات وعليها كتابة باليد: جزء محوّط، وجزء مظلّل، والأرقام محلولة تحتها." loading="lazy" /></picture></div>
+        </div>
+      </section>
+
+      <section id="ar-practice" class="scene">
+        <div class="wrap">
+          <h2>اختبر نفسك <span class="key">من ملاحظاتك</span></h2>
+          <div class="practice">
+            <p class="lede">خذ سؤال على الصفحة اللي توّك كتبتها، أو سوّ بطاقات تراجعها بعدين، أو اعكس الأدوار واشرح الفكرة أنت لورق.</p>
+            <details class="card">
+              <summary><span>إذا كانت <bdi dir="ltr"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup></bdi>، كم ميل المماس عند <bdi dir="ltr"><i>x</i> = 3</bdi>؟</span></summary>
+              <p>الميل 6، لأن المشتقة <bdi dir="ltr">2<i>x</i></bdi>، و<bdi dir="ltr">2 × 3 = 6</bdi>.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="ar-arabic" class="scene sand">
+        <div class="wrap">
+          <h2>يشرح لك <span class="key">بالسعودي</span></h2>
+          <p class="lede">التطبيق كله من اليمين لليسار، والشرح باللهجة السعودية أو بالإنجليزي، على كيفك. والمعادلات تبقى من اليسار لليمين مثل ما تكتبها.</p>
+          <div class="pages">
+            <img src="assets/app-page-ar.webp" srcset="assets/app-page-ar-s.webp 750w, assets/app-page-ar.webp 1500w" sizes="(max-width: 860px) 88vw, 770px" width="1500" height="699" alt="صفحة ملاحظات عن المشتقات بالعربي وبخط اليد، وعلى خطوة منها دائرة." loading="lazy" />
+            <img src="assets/app-page-en.webp" srcset="assets/app-page-en-s.webp 750w, assets/app-page-en.webp 1500w" sizes="(max-width: 860px) 88vw, 770px" width="1500" height="699" alt="نفس الصفحة بالإنجليزي، من اليسار لليمين." loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <section id="ar-plans" class="scene">
+        <div class="wrap">
+          <h2>ابدأ <span class="key tall">مجاناً</span></h2>
+          <div class="offer">
+            <div>
+              <h3>المجاني</h3>
+              <p>٣ لوحات، وملفّين مستوردين كل واحد حتى ١٥ صفحة، و١٠٠ نقطة كل شهر للمعلّم الذكي.</p>
+              <p>وتقدر تجرّب الدفاتر على جهازك مع إجابات جاهزة، بدون إنترنت وبدون حساب.</p>
+            </div>
+            <div>
+              <h3>وإذا احتجت أكثر</h3>
+              <dl class="price">
+                <dt>باقة الطالب <span>٦٠٠ نقطة كل شهر</span></dt><dd>٤٫٩٩ دولار في الشهر</dd>
+                <dt>ورق برو <span>١٬٢٠٠ نقطة كل شهر</span></dt><dd>٧٫٩٩ دولار في الشهر<br />أو ٤٩٫٩٩ دولار في السنة</dd>
+              </dl>
+              <p>كل الباقات المدفوعة بدون حد لعدد اللوحات والملفات المستوردة، وكل ملف حتى ٢٠٠ صفحة، ومعها مزامنة حتى ١٠ جيجابايت.</p>
+              <p class="small">هذي أسعار المتجر الأمريكي. السعر يختلف من بلد لبلد، وApple توضح لك سعرك قبل الدفع.</p>
+            </div>
+            <div class="credits">
+              <div>
+                <h3>وش تسوي لك النقاط؟</h3>
+                <p>الكتابة ما تستهلك نقاط أبداً. وإذا خلصت نقاطك، تبقى لك إجابات مكتوبة قصيرة كل يوم: ٢٠ في الباقات المدفوعة و٥ في المجاني.</p>
+                <p class="small">نقاط الباقة ما تنتقل للشهر اللي بعده، وتسري عليها حدود الاستخدام العادل. وتقدر تضيف ٢٠٠ نقطة بـ٢٫٩٩ دولار أو ٦٠٠ بـ٦٫٩٩ دولار، وهذي ما تنتهي صلاحيتها.</p>
+              </div>
+              <dl class="costs">
+                <dt>١</dt><dd>إجابة سريعة</dd>
+                <dt>٥</dt><dd>اختبار قصير، أو تقييم شرحك في «علّمني»</dd>
+                <dt>١٠</dt><dd>شرح خطوة بخطوة، أو دقيقة من الصوت الذكي</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ar-questions" class="scene">
+        <div class="wrap">
+          <h2>قبل ما تسأل</h2>
+          <div class="asked">
+            <details>
+              <summary>متى أقدر أحمّله؟</summary>
+              <p>ورق ما نزل على App Store للحين. ويحتاج iPad أو iPhone بإصدار iOS أو iPadOS 18 أو أحدث.</p>
+            </details>
+            <details>
+              <summary>وش يشتغل بدون إنترنت؟</summary>
+              <p>بدون إنترنت، تقدر تجرّب الدفاتر على جهازك مع إجابات جاهزة. الحسابات السحابية والذكاء الاصطناعي لمن عمره ١٨ سنة أو أكثر. والشرح الذكي يحتاج موافقتك واتصال بالإنترنت.</p>
+            </details>
+            <details>
+              <summary>وش ينرسل إذا سألت؟</summary>
+              <p>دفاترك محفوظة على جهازك. وإذا سمحت بالذكاء الاصطناعي السحابي وسألت، يروح سؤالك وما يحتاجه من سياق دراستك إلى خدمة Gemini من Google، وممكن يشمل الجزء اللي حدّدته من الصفحة. وورق ما يبيع موادك الدراسية. التفاصيل في <a href="privacy/#ar">سياسة الخصوصية</a>.</p>
+            </details>
+            <details>
+              <summary>ممكن ورق يغلط؟</summary>
+              <p>إيه. الذكاء الاصطناعي يغلط، فراجع الأشياء المهمة مع كتابك أو أستاذك. ويقدر ورق يفحص بعض التعبيرات الرياضية بالأرقام، ويعرض لك مصادره إذا بحث في الويب.</p>
+            </details>
+          </div>
+          <p>في <a href="support/#ar">صفحة الدعم</a> تلقى إجابات عن الملفات والاشتراك والحساب.</p>
+        </div>
+      </section>
+
+      <section class="scene sand closing runs-off">
+        <div class="wrap">
+          <div class="words">
+            <h2>نشوفك <span class="key">على الورق</span></h2>
+            <p class="lede">ورق، للآيباد والآيفون.</p>
+            <span class="store">قريباً على <bdi>App Store</bdi></span>
+          </div>
+          <div class="iphone"><img src="assets/app-phone-ar.webp" srcset="assets/app-phone-ar-s.webp 360w, assets/app-phone-ar.webp 720w" sizes="320px" width="720" height="1091" alt="ورق على iPhone: خطوة من حل المشتقة محوّطة بالبنفسجي، وفوقها أزرار اسأل واشرح وتحقق." loading="lazy" /></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
+    <div class="wrap" data-l="en">
+      <nav aria-label="More">
+        <a href="support/">Support</a>
+        <a href="privacy/">Privacy</a>
+        <a href="terms/">Terms</a>
+        <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>
+      </nav>
       <p>&copy; 2026 Independent Individual Developer of Waraq. All rights reserved.</p>
-      <p lang="ar" dir="rtl">جميع الحقوق محفوظة للمطوّر الفردي المستقل لتطبيق ورق.</p>
+    </div>
+    <div class="wrap" data-l="ar" lang="ar-SA" dir="rtl">
+      <nav aria-label="المزيد">
+        <a href="support/#ar">الدعم</a>
+        <a href="privacy/#ar">الخصوصية</a>
+        <a href="terms/#ar">الشروط</a>
+        <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>
+      </nav>
+      <p>جميع الحقوق محفوظة للمطوّر الفردي المستقل لتطبيق ورق.</p>
     </div>
   </footer>
 </body>

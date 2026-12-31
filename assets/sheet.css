@@ -1,0 +1,116 @@
+/* The live sheet. Colours come from site.css; the values after each comma are only a safety net. */
+waraq-sheet {
+  --ws-ink: var(--ink, #1D1D1F);
+  --ws-accent: var(--accent, #5B3A8C);
+  --ws-clay: var(--clay, #A34122);
+  --ws-honey: var(--honey, #D98218);
+  --ws-muted: var(--muted, #52555E);
+  --ws-pen: var(--ws-ink);
+  display: block;
+  container-type: inline-size;
+  overflow: clip;
+  background: var(--card, #FFFFFF);
+  color: var(--ink, #1D1D1F);
+  border: 1px solid var(--line, #E4DDD0);
+  border-radius: var(--r-m, 18px);
+  box-shadow: var(--shadow, none);
+}
+
+/* Before the script runs: the same space, so nothing moves. Without scripts, a still picture from <noscript> covers the page part. */
+waraq-sheet:not(:defined) { position: relative; }
+waraq-sheet:not(:defined)::before { content: ""; display: block; aspect-ratio: 396 / 630; }
+waraq-sheet:not(:defined)::after { content: ""; display: block; box-sizing: border-box; height: 259px; border-top: 1px solid var(--line); }
+waraq-sheet:not(:defined) img { position: absolute; inset: 0 0 auto; width: 100%; height: auto; }
+
+/* The page */
+.ws-paper {
+  position: relative;
+  aspect-ratio: 396 / 630;
+  background: var(--card, #FFFFFF) radial-gradient(var(--dots, #D4C3A8) 1.1px, transparent 1.5px) calc(var(--ws-dot) / 2) calc(var(--ws-dot) / 2) / var(--ws-dot, 20px) var(--ws-dot, 20px);
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+}
+.ws-paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Only while a pen is chosen does a finger write instead of scrolling. Two fingers still zoom. */
+waraq-sheet[data-writing] .ws-paper { touch-action: pinch-zoom; }
+.ws-paper[data-holding="eraser"] { cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><circle cx="17" cy="17" r="15" fill="rgba(255,255,255,.5)" stroke="gray" stroke-width="1.5"/></svg>') 17 17, crosshair; }
+
+/* The lesson controls and the pens. The rows have fixed heights, so changing captions never move the page. */
+.ws-dock { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 12px 10px 0; border-top: 1px solid var(--line, #E4DDD0); background: var(--card, #FFFFFF); }
+.ws-caption, .ws-note, .ws-done, .ws-tray { grid-column: 1 / -1; }
+.ws-caption { display: flex; align-self: start; gap: 8px; min-height: 4.5em; margin-bottom: 6px; padding-inline: 6px; font-size: 1rem; line-height: 1.5; }
+.ws-caption p { margin: 0; text-wrap: pretty; }
+.ws-caption bdi { white-space: nowrap; }
+.ws-count { flex: none; min-width: 2.2em; color: var(--ws-muted); font-variant-numeric: tabular-nums; }
+.ws-note, .ws-done { grid-row: 2; }
+.ws-note { display: flex; align-items: center; min-height: 44px; margin: 0; padding-inline: 6px; color: var(--ws-muted); font-size: 0.84rem; line-height: 1.4; }
+.ws-player { margin-top: 8px; grid-row: 3; display: flex; align-items: center; direction: ltr; justify-self: start; }
+.ws-edit { grid-row: 3; margin-top: 8px; display: flex; }
+.ws-dock button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ws-ink); cursor: pointer; }
+.ws-dock button:disabled { opacity: 0.32; cursor: default; }
+.ws-dock svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ws-dock .f { fill: currentColor; }
+.ws-dock [data-do="toggle"] { width: 48px; height: 48px; margin-inline: 4px; background: var(--action, #18191C); color: var(--action-ink, #FFFFFF); }
+.ws-dock .ws-done { justify-self: stretch; padding: 0 20px; background: var(--ws-accent); color: var(--bg, #FFFFFF); font: inherit; font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
+.ws-dock .ws-done[hidden], waraq-sheet[data-tool-out] .ws-note { display: none; }
+.ws-tray { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.ws-pens { display: flex; align-self: stretch; overflow: hidden; }
+.ws-pens button { align-items: flex-end; align-self: stretch; height: auto; border-radius: 0; }
+.ws-pens button:focus-visible { outline-offset: -3px; } /* the tray cuts off anything outside it */
+.ws-pens svg { width: 28px; height: 60px; flex: none; stroke: var(--ws-muted); stroke-width: 1.5; transform: translateY(16px); transition: transform 0.18s ease-out; }
+.ws-pens .body { fill: var(--note, #F5F1E9); }
+.ws-pens .tip, .ws-pens .band { stroke: var(--ws-pen); }
+.ws-pens .tip { fill: var(--ws-pen); }
+.ws-pens .band { stroke-width: 3; stroke-linecap: butt; }
+.ws-pens .rubber { fill: #E9A79A; }
+.ws-pens [data-tool="marker"] .tip { fill: var(--ws-mark, var(--ws-honey)); stroke: var(--ws-mark, var(--ws-honey)); }
+.ws-pens [data-tool="marker"] .band { stroke: var(--ws-mark, var(--ws-honey)); }
+.ws-pens [data-tool="eraser"] .band { stroke: var(--ws-muted); }
+.ws-pens button:hover svg { transform: translateY(11px); }
+.ws-pens button[aria-pressed="true"] svg { transform: translateY(1px); }
+.ws-inks { display: flex; }
+.ws-inks i { width: 20px; height: 20px; border-radius: 50%; }
+.ws-inks [data-ink="honey"] i { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ws-honey) 70%, var(--ws-ink)); }
+.ws-inks [aria-pressed="true"] i { outline: 2px solid currentColor; outline-offset: 3px; }
+.ws-inks [data-ink="ink"] i { background: var(--ws-ink); }
+.ws-inks [data-ink="accent"] i { background: var(--ws-accent); }
+.ws-inks [data-ink="clay"] i { background: var(--ws-clay); }
+.ws-inks [data-ink="honey"] i { background: var(--ws-honey); }
+
+@container (max-width: 329px) {
+  waraq-sheet:not(:defined)::after { height: 303px; }
+  .ws-dock { padding-inline: 4px; }
+  .ws-dock [data-do="toggle"] { margin-inline: 0; }
+  .ws-tray { flex-wrap: wrap; height: 112px; }
+  .ws-pens { height: 68px; margin-inline-start: auto; }
+}
+@container (min-width: 700px) {
+  waraq-sheet:not(:defined)::before, .ws-paper { aspect-ratio: 1012 / 616; }
+  waraq-sheet:not(:defined)::after { height: 188px; }
+  .ws-dock { grid-template-columns: 1fr auto auto; column-gap: 12px; padding: 14px 18px 0; }
+  .ws-caption { min-height: 3em; margin-bottom: 0; font-size: 1.1rem; }
+  .ws-note, waraq-sheet[data-tool-out] .ws-note { display: flex; grid-column: 1 / -1; }
+  .ws-dock .ws-done { justify-self: end; }
+  .ws-player, .ws-tray, .ws-edit { grid-row: 3; grid-column: auto; margin-block: 0; }
+  .ws-tray { height: 76px; gap: 8px; }
+}
+@container (min-width: 1000px) {
+  waraq-sheet:not(:defined)::after { height: 120px; }
+  .ws-dock { grid-template-columns: auto 1fr auto auto auto; }
+  .ws-caption { min-height: 1.5em; font-size: 1.2rem; }
+  .ws-note, waraq-sheet[data-tool-out] .ws-note { grid-column: 2; grid-row: 2; min-height: 0; }
+  .ws-done { grid-column: auto; }
+  .ws-player, .ws-done, .ws-tray, .ws-edit { grid-row: 2; }
+}
+/* A phone on its side is lower than the page: while writing, one row with Done stays in view. */
+@media (max-height: 500px) {
+  waraq-sheet[data-writing] .ws-dock { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; padding-block: 0; }
+  waraq-sheet[data-writing] :is(.ws-caption, .ws-note, .ws-player) { display: none; }
+}
+@media (hover: none) { .ws-pens button:hover svg { transform: translateY(16px); } .ws-pens button[aria-pressed="true"]:hover svg { transform: translateY(1px); } }
+@media (prefers-reduced-motion: reduce) { .ws-pens svg { transition: none; } }
+@media print { .ws-dock { display: none; } }

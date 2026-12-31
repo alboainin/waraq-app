@@ -1,37 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guess-lang>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Email confirmation · Waraq | تأكيد البريد · ورق</title>
+  <title data-ar="تأكيد البريد · ورق">Email confirmation · Waraq</title>
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://waraq.alboainin.com/confirmed/" />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="apple-touch-icon" href="../assets/icon.png" />
   <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/pages.css" />
+  <script src="../assets/site.js"></script>
   <script>
-    // A failed link arrives with an error. A good one arrives with sign-in tokens, so clear them from the address and history.
-    if (/[#?&]error(_\w+)?=/.test(location.search + location.hash)) document.documentElement.classList.add("expired");
+    // A failed link arrives with an error. Keep only that fact, in the query, where changing the language or refreshing leaves it.
+    // A good one arrives with sign-in tokens. Either way, clear the rest from the address and history.
+    if (/[#?&]error(_\w+)?=/.test(location.search + location.hash)) {
+      document.documentElement.classList.add("expired");
+      history.replaceState(null, "", location.pathname + "?error=1" + (/^#(ar|en)$/.test(location.hash) ? location.hash : ""));
+    }
     else if (/=/.test(location.search + location.hash)) history.replaceState(null, "", location.pathname);
   </script>
 </head>
 <body>
+  <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="ar" lang="ar">انتقل إلى المحتوى</span></a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="32" height="32" />Waraq <span lang="ar">ورق</span></a>
-      <nav aria-label="Main">
-        <a href="#en">English</a>
-        <a href="#ar"><span lang="ar" dir="rtl">العربية</span></a>
-        <a href="../privacy/">Privacy</a>
-        <a href="../terms/">Terms</a>
-        <a href="../support/">Support</a>
-      </nav>
+      <a class="brand" data-l="en" href="../"><img src="../assets/icon.png" alt="" width="34" height="34" />Waraq</a>
+      <a class="brand" data-l="ar" lang="ar" href="../#ar"><img src="../assets/icon.png" alt="" width="34" height="34" />ورق</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="sr" data-l="en">Menu</span><span class="sr" data-l="ar" lang="ar">القائمة</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16" /><path d="M4 16h16" /></svg>
+      </button>
+      <div class="menu" id="menu">
+        <nav data-l="en" aria-label="Main">
+          <a href="../#explains">How it works</a>
+          <a href="../#plans">Plans</a>
+          <a href="../#questions">Questions</a>
+          <a href="../support/">Support</a>
+        </nav>
+        <nav data-l="ar" lang="ar" dir="rtl" aria-label="الرئيسية">
+          <a href="../#ar-explains">كيف يشتغل</a>
+          <a href="../#ar-plans">الباقات</a>
+          <a href="../#ar-questions">أسئلة</a>
+          <a href="../support/#ar">الدعم</a>
+        </nav>
+        <fieldset class="theme">
+          <legend class="sr"><span data-l="en">Appearance</span><span data-l="ar" lang="ar">المظهر</span></legend>
+          <label><input type="radio" name="theme" value="light" /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4" /></svg><span class="sr" data-l="en">Light</span><span class="sr" data-l="ar" lang="ar">فاتح</span></label>
+          <label><input type="radio" name="theme" value="dark" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg><span class="sr" data-l="en">Dark</span><span class="sr" data-l="ar" lang="ar">داكن</span></label>
+          <label><input type="radio" name="theme" value="auto" checked /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor" /></svg><span class="sr" data-l="en">Auto</span><span class="sr" data-l="ar" lang="ar">تلقائي</span></label>
+        </fieldset>
+      </div>
+      <a class="lang" data-l="en" href="#ar" lang="ar" hreflang="ar">العربية</a>
+      <a class="lang" data-l="ar" href="#en" lang="en" hreflang="en">English</a>
     </div>
   </header>
 
-  <main class="wrap docs">
-    <section id="en" class="doc" lang="en" dir="ltr">
+  <main id="main" class="wrap docs" tabindex="-1">
+    <section id="en" data-l="en" class="doc letter" lang="en" dir="ltr">
       <div class="if-confirmed">
+        <svg class="tick" viewBox="0 0 100 78" aria-hidden="true"><path pathLength="1" d="M6 44c8 6 17 16 24 28C44 44 64 20 94 6" /></svg>
         <h1>Your email is confirmed</h1>
         <p>Go back to Waraq and sign in.</p>
       </div>
@@ -39,10 +67,15 @@
         <h1>This link has expired or was already used</h1>
         <p>If you already confirmed, just sign in. Otherwise, create your account again in Waraq with the same email and password, and we will send a new link.</p>
       </div>
+      <div class="if-unsure">
+        <h1>Go back to Waraq and sign in</h1>
+        <p>If that doesn’t work, create your account again in Waraq with the same email and password, and we will send a new link.</p>
+      </div>
     </section>
 
-    <section id="ar" class="doc" lang="ar-SA" dir="rtl">
+    <section id="ar" data-l="ar" class="doc letter" lang="ar-SA" dir="rtl">
       <div class="if-confirmed">
+        <svg class="tick" viewBox="0 0 100 78" aria-hidden="true"><path pathLength="1" d="M6 44c8 6 17 16 24 28C44 44 64 20 94 6" /></svg>
         <h1>تم تأكيد بريدك الإلكتروني</h1>
         <p>ارجع إلى ورق وسجّل الدخول.</p>
       </div>
@@ -50,13 +83,31 @@
         <h1>انتهت صلاحية هذا الرابط أو سبق استخدامه</h1>
         <p>إذا سبق أن أكّدت بريدك، فسجّل الدخول مباشرة. وإلا فأنشئ حسابك مرة أخرى في ورق بالبريد وكلمة المرور نفسيهما، وسنرسل لك رابطاً جديداً.</p>
       </div>
+      <div class="if-unsure">
+        <h1>ارجع إلى ورق وسجّل الدخول</h1>
+        <p>إذا لم ينجح ذلك، فأنشئ حسابك مرة أخرى في ورق بالبريد وكلمة المرور نفسيهما، وسنرسل لك رابطاً جديداً.</p>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
+    <div class="wrap" data-l="en">
+      <nav aria-label="More">
+        <a href="../support/">Support</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>
+      </nav>
       <p>&copy; 2026 Independent Individual Developer of Waraq. All rights reserved.</p>
-      <p lang="ar" dir="rtl">جميع الحقوق محفوظة للمطوّر الفردي المستقل لتطبيق ورق.</p>
+    </div>
+    <div class="wrap" data-l="ar" lang="ar-SA" dir="rtl">
+      <nav aria-label="المزيد">
+        <a href="../support/#ar">الدعم</a>
+        <a href="../privacy/#ar">الخصوصية</a>
+        <a href="../terms/#ar">الشروط</a>
+        <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>
+      </nav>
+      <p>جميع الحقوق محفوظة للمطوّر الفردي المستقل لتطبيق ورق.</p>
     </div>
   </footer>
 </body>

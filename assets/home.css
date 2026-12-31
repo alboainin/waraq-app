@@ -1,0 +1,130 @@
+/* The landing page: one sheet of paper with one ink line running through it (drawn by home.js). */
+main { position: relative; display: block; overflow: clip; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.ink path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+.scene { padding-block: calc(var(--s-7) + var(--s-5)) var(--s-7); background: var(--bg); }
+.scene.sand { background: var(--sand) radial-gradient(var(--dots) 1.3px, transparent 1.5px) 50% 0 / 26px 26px; }
+.scene > .wrap { position: relative; z-index: 1; }
+
+/* The vw limits keep the longest circled phrase, and its loop, on the screen at any text size. */
+.scene h1, .scene h2 { margin: 0; font-size: min(clamp(2.7rem, 6.1vw, 5.2rem), 13vw); font-weight: 700; letter-spacing: -0.04em; line-height: 1.32; padding-bottom: 0.66em; text-wrap: wrap; }
+.scene h1 { font-size: min(clamp(2.95rem, 7.6vw, 7rem), 18vw); }
+[lang|="ar"] .scene h1 { font-size: min(clamp(2.9rem, 6.7vw, 5.7rem), 14vw); }
+[lang|="ar"] .scene h2 { font-size: min(clamp(2.7rem, 6.1vw, 5.2rem), (100vw - 34px) / 8.7); }
+[lang|="ar"] .scene h1, [lang|="ar"] .scene h2 { letter-spacing: 0; line-height: 1.5; padding-bottom: 0.8em; }
+.key { color: var(--accent); white-space: nowrap; margin-inline: 0.36em 0.24em; }
+[lang|="ar"] .key { margin-inline: 0.48em 0.3em; }
+/* Until the line is drawn, or without JavaScript, the phrase still stands out by its colour. */
+
+.lede { margin: 0; max-width: 34em; font-size: clamp(1.13rem, 1.5vw, 1.35rem); line-height: 1.55; }
+[lang|="ar"] .lede { line-height: 1.8; }
+
+/* Hero */
+.hero { padding-block: clamp(20px, 2.6vw, 44px) var(--s-7); }
+.hero h1 { padding-bottom: 0.48em; }
+.hero .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6); margin-bottom: 26px; }
+.hero .lede { flex: 1 1 24em; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: 0; }
+html:not([data-lang]) .try { display: none; }
+
+/* An iPad that runs off the foot of its section, as in the App Store pictures */
+.runs-off { padding-bottom: 0; overflow: clip; }
+.ipad { display: block; margin-top: var(--s-6); padding: 14px 14px 0; background: #1C1D21; border-radius: 34px 34px 0 0; box-shadow: var(--shadow); }
+.ipad img { display: block; width: 100%; height: auto; border-radius: 20px 20px 0 0; }
+:root[data-theme="dark"] .ipad, :root[data-theme="dark"] .iphone { outline: 1px solid var(--line); background: #0F1012; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ipad, .iphone) { outline: 1px solid var(--line); background: #0F1012; } }
+
+/* Slides: the picture leaves the page on the far side */
+.slide { margin-top: var(--s-5); margin-inline: clamp(0px, 9vw, 150px) calc((100vw - min(100vw, 1200px)) / -2 - 24px); padding: clamp(14px, 2.4vw, 36px); padding-inline-end: 0; background: #FFFFFF; border-radius: var(--r-m) 0 0 var(--r-m); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+[dir="rtl"] .slide { border-radius: 0 var(--r-m) var(--r-m) 0; }
+.slide img { display: block; width: 100%; height: auto; }
+
+/* Practice: one question, answered with a tap */
+.practice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: var(--s-6) var(--s-7); margin-top: var(--s-2); }
+.card { background: var(--card); border: 1px solid var(--line) !important; border-radius: var(--r-m); box-shadow: var(--shadow); }
+.card bdi { white-space: nowrap; }
+.card summary { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5); min-height: 220px; padding: clamp(22px, 3vw, 38px); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 600; line-height: 1.35; list-style: none; border-radius: inherit; }
+.card summary::-webkit-details-marker { display: none; }
+.card summary::after { content: "Show the answer"; font-size: 1rem; color: var(--accent); }
+[lang|="ar"] .card summary { line-height: 1.6; }
+[lang|="ar"] .card summary::after { content: "أظهر الإجابة"; }
+.card[open] summary { min-height: 150px; padding-bottom: 22px; }
+.card[open] summary::after { content: none; }
+.card p { margin: 0; padding: 20px clamp(22px, 3vw, 38px) 28px; font-size: 1.25rem; color: var(--accent); border-top: 1px solid var(--line); }
+
+/* Two languages: the same page, twice */
+.pages { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: var(--s-6); }
+.pages img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(30, 20, 10, 0.1), 0 16px 44px -10px rgba(30, 20, 10, 0.45); }
+.pages img:first-child { grid-area: 1 / 1 / 2 / 9; rotate: -1.6deg; }
+.pages img:last-child { grid-area: 1 / 5 / 2 / 13; margin-top: 34%; rotate: 1.1deg; }
+[dir="rtl"] .pages img:first-child { rotate: 1.6deg; }
+[dir="rtl"] .pages img:last-child { rotate: -1.1deg; }
+
+/* Plans */
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-6) var(--s-7); margin-top: var(--s-4); }
+.offer h3 { margin: 0 0 var(--s-2); font-size: 1.5rem; letter-spacing: -0.02em; }
+[lang|="ar"] .offer h3 { letter-spacing: 0; }
+.offer p { margin: 0 0 var(--s-3); }
+.offer .small { color: var(--muted); font-size: 0.95rem; }
+.price { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); margin: 0 0 var(--s-4); }
+.price dt { padding-block: var(--s-3); font-weight: 650; border-top: 1px solid var(--line); }
+.price dt span { display: block; font-weight: 400; color: var(--muted); }
+.price dd { margin: 0; padding-block: var(--s-3); border-top: 1px solid var(--line); text-align: end; font-variant-numeric: tabular-nums; }
+.costs { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--s-1) var(--s-4); margin: 0; }
+.costs dt { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; color: var(--accent); text-align: end; }
+.costs dd { margin: 0; font-size: clamp(1.1rem, 1.8vw, 1.45rem); }
+.credits { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding-top: var(--s-6); border-top: 1px solid var(--line); }
+
+/* Questions */
+.asked { max-width: 860px; margin-top: var(--s-3); }
+.asked details { border-top: 1px solid var(--line); }
+.asked details:last-of-type { border-bottom: 1px solid var(--line); }
+.asked summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; padding-block: 16px; font-size: 1.2rem; list-style: none; }
+.asked summary::-webkit-details-marker { display: none; }
+.asked summary::after { content: ""; flex: none; width: 11px; height: 11px; margin-inline-end: 6px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; border-radius: 1px; rotate: 45deg; translate: 0 -3px; transition: rotate 0.2s; }
+.asked [open] > summary::after { rotate: 225deg; translate: 0 3px; }
+.asked details p { max-width: 62ch; margin: 0 0 22px; color: var(--muted); }
+.asked + p { margin: var(--s-4) 0 0; }
+
+/* Closing */
+.closing .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 0 var(--s-6); }
+.closing .words { padding-bottom: var(--s-7); }
+.closing .lede { margin-bottom: var(--s-4); }
+.iphone { align-self: end; justify-self: center; width: min(100%, 340px); padding: 10px 10px 0; background: #1C1D21; border-radius: 52px 52px 0 0; box-shadow: var(--shadow); }
+.iphone img { display: block; width: 100%; height: auto; border-radius: 42px 42px 0 0; }
+
+@media (max-width: 860px) {
+  .scene { padding-block: var(--s-7) var(--s-5); }
+  .card summary { min-height: 170px; }
+  .scene.runs-off { padding-bottom: 0; overflow: clip; }
+  .hero { padding-block: 24px var(--s-6); }
+  .ink path { stroke-width: 3.5; }
+  .key { margin-inline: 0.3em 0.1em; }
+  .practice, .offer, .credits { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .slide { margin-inline-start: 0; }
+  .slide img { width: 760px; max-width: none; }
+  .slide { overflow: hidden; }
+  .ipad { width: 860px; margin-top: var(--s-5); padding: 10px 10px 0; border-radius: 26px 26px 0 0; }
+  .ipad img { border-radius: 16px 16px 0 0; }
+  .pages img:first-child { grid-area: 1 / 1 / 2 / 12; }
+  .pages img:last-child { grid-area: 2 / 2 / 3 / 13; margin-top: -12%; }
+}
+/* Too narrow for the whole slide: only the half with the notes, every word whole, inside the margins. */
+@media (max-width: 700px) {
+  .slide, [dir="rtl"] .slide { margin-inline: 0; padding: 14px; border-radius: var(--r-m); }
+  .slide img { width: 100%; }
+}
+@media (max-width: 620px) {
+  /* A whole iPad is unreadable at this size, so show the question and its answer. */
+  .scene.runs-off:not(.closing) { padding-bottom: var(--s-6); overflow: visible; }
+  .ipad { width: auto; margin-inline: -8px; padding: 0; border-radius: var(--r-m); overflow: hidden; }
+  .ipad img { border-radius: 0; }
+  .hero h1 .key, h2 .key { display: inline-block; }
+  .closing .wrap { grid-template-columns: minmax(0, 1fr); }
+  .closing .words { padding-bottom: var(--s-6); }
+  .iphone { width: min(78%, 300px); }
+}
+@media (max-width: 350px) {
+  .scene h1, .scene h2, [lang|="ar"] .scene h1 { font-size: min(2.35rem, 13vw); }
+}

@@ -3,127 +3,205 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy · Waraq | سياسة الخصوصية · ورق</title>
+  <title data-ar="سياسة الخصوصية · ورق">Privacy Policy · Waraq</title>
   <meta name="description" content="How Waraq handles notebooks, cloud sync, subscriptions and AI tutoring, in English and Arabic." />
   <link rel="canonical" href="https://waraq.alboainin.com/privacy/" />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="apple-touch-icon" href="../assets/icon.png" />
   <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/pages.css" />
+  <script src="../assets/site.js"></script>
+  <script src="../assets/pages.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="ar" lang="ar">انتقل إلى المحتوى</span></a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="32" height="32" />Waraq <span lang="ar">ورق</span></a>
-      <nav aria-label="Main">
-        <a href="#en">English</a>
-        <a href="#ar"><span lang="ar" dir="rtl">العربية</span></a>
-        <a href="../privacy/" aria-current="page">Privacy</a>
-        <a href="../terms/">Terms</a>
-        <a href="../support/">Support</a>
-      </nav>
+      <a class="brand" data-l="en" href="../"><img src="../assets/icon.png" alt="" width="34" height="34" />Waraq</a>
+      <a class="brand" data-l="ar" lang="ar" href="../#ar"><img src="../assets/icon.png" alt="" width="34" height="34" />ورق</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="sr" data-l="en">Menu</span><span class="sr" data-l="ar" lang="ar">القائمة</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16" /><path d="M4 16h16" /></svg>
+      </button>
+      <div class="menu" id="menu">
+        <nav data-l="en" aria-label="Main">
+          <a href="../#explains">How it works</a>
+          <a href="../#plans">Plans</a>
+          <a href="../#questions">Questions</a>
+          <a href="../support/">Support</a>
+        </nav>
+        <nav data-l="ar" lang="ar" dir="rtl" aria-label="الرئيسية">
+          <a href="../#ar-explains">كيف يشتغل</a>
+          <a href="../#ar-plans">الباقات</a>
+          <a href="../#ar-questions">أسئلة</a>
+          <a href="../support/#ar">الدعم</a>
+        </nav>
+        <fieldset class="theme">
+          <legend class="sr"><span data-l="en">Appearance</span><span data-l="ar" lang="ar">المظهر</span></legend>
+          <label><input type="radio" name="theme" value="light" /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4" /></svg><span class="sr" data-l="en">Light</span><span class="sr" data-l="ar" lang="ar">فاتح</span></label>
+          <label><input type="radio" name="theme" value="dark" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg><span class="sr" data-l="en">Dark</span><span class="sr" data-l="ar" lang="ar">داكن</span></label>
+          <label><input type="radio" name="theme" value="auto" checked /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor" /></svg><span class="sr" data-l="en">Auto</span><span class="sr" data-l="ar" lang="ar">تلقائي</span></label>
+        </fieldset>
+      </div>
+      <a class="lang" data-l="en" href="#ar" lang="ar" hreflang="ar">العربية</a>
+      <a class="lang" data-l="ar" href="#en" lang="en" hreflang="en">English</a>
     </div>
   </header>
 
-  <main class="wrap docs">
-    <section id="en" class="doc" lang="en" dir="ltr">
-      <h1>Privacy Policy</h1>
-      <p class="meta">Effective December 31, 2026</p>
-      <p>This policy describes local notebooks, optional cloud sync, subscriptions and AI tutoring. Waraq does not sell study material or track users across other apps and sites for advertising.</p>
-      <h2>1. Data Controller Identity &amp; KSA Contact</h2>
-      <div class="callout">
-        <strong>Data Controller:</strong> Independent Individual Developer of Waraq (Riyadh, Kingdom of Saudi Arabia)<br />
-        <strong>Jurisdiction:</strong> Riyadh, Kingdom of Saudi Arabia<br />
-        <strong>Privacy Contact (Controller &amp; PDPL Requests):</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a><br />
-        <strong>User Support:</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a> • <a href="https://waraq.alboainin.com/support">https://waraq.alboainin.com/support</a>
+  <main id="main" class="wrap docs" tabindex="-1">
+    <section id="en" data-l="en" class="doc" lang="en" dir="ltr">
+      <header class="lead">
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective December 31, 2026</p>
+      </header>
+      <div class="columns">
+        <nav class="contents" aria-label="Contents">
+          <button type="button" aria-expanded="false"><span class="now">Contents</span></button>
+          <ol>
+            <li><a href="#controller"><span class="n">1</span> <span>Data Controller Identity &amp; KSA Contact</span></a></li>
+            <li><a href="#information"><span class="n">2</span> <span>Information Waraq uses</span></a></li>
+            <li><a href="#cloud"><span class="n">3</span> <span>Cloud services and your choices</span></a></li>
+            <li><a href="#retention"><span class="n">4</span> <span>Retention and local recovery</span></a></li>
+            <li><a href="#rights"><span class="n">5</span> <span>Saudi privacy rights</span></a></li>
+            <li><a href="#deletion"><span class="n">6</span> <span>Account deletion</span></a></li>
+            <li><a href="#locations"><span class="n">7</span> <span>Processing locations</span></a></li>
+            <li><a href="#age"><span class="n">8</span> <span>Age and access</span></a></li>
+            <li><a href="#related"><span class="n">9</span> <span>Related Policies &amp; Contact</span></a></li>
+          </ol>
+        </nav>
+        <div class="text">
+          <p>This policy describes local notebooks, optional cloud sync, subscriptions and AI tutoring. Waraq does not sell study material or track users across other apps and sites for advertising.</p>
+          <h2 id="controller"><a href="#controller">1. Data Controller Identity &amp; KSA Contact</a></h2>
+          <div class="callout">
+            <strong>Data Controller:</strong> Independent Individual Developer of Waraq (Riyadh, Kingdom of Saudi Arabia)<br />
+            <strong>Jurisdiction:</strong> Riyadh, Kingdom of Saudi Arabia<br />
+            <strong>Privacy Contact (Controller &amp; PDPL Requests):</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a><br />
+            <strong>User Support:</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a> • <a href="https://waraq.alboainin.com/support">https://waraq.alboainin.com/support</a>
+          </div>
+
+          <h2 id="information"><a href="#information">2. Information Waraq uses</a></h2>
+          <ul>
+            <li>Waraq stores notebooks, drawings, imported materials and preferences on your device. An older or guest library can be copied into an account after device authentication. The source library remains separate.</li>
+            <li>When you sign in, Waraq uses an account identifier, display name, sign-in details and email where supplied. On paid plans, cloud sync can upload boards, imported documents and attachments.</li>
+            <li>To manage subscriptions and usage, Waraq processes purchase records, plan status, signed transactions, credit balances, credit purchases and refunds, feature counts, timestamps and estimated costs. A separate SHA-256 installation hash helps enforce free allowances. It can persist after sign-out or account deletion.</li>
+          </ul>
+
+          <h2 id="cloud"><a href="#cloud">3. Cloud services and your choices</a></h2>
+          <ul>
+            <li>Supabase provides account, database, file storage and server functions. Apple handles App Store purchases and optional Sign in with Apple.</li>
+            <li>When you permit cloud AI, the Google Gemini API may receive relevant questions, recent conversation, study context, document excerpts, selected or visible canvas images, narration text, voice audio and transcripts. What is sent depends on the feature. Avoid including sensitive information.</li>
+            <li>Live dictation uses Apple’s speech recognition. It runs on your device when the device supports it for your language. Otherwise Apple may receive the audio to transcribe it.</li>
+            <li>When web search is enabled, queries may go to Tavily or Brave. A query may contain details from your question.</li>
+            <li>You can withdraw permission for future AI requests in Settings. This does not turn off separate account sync. The offline demo uses sample responses.</li>
+          </ul>
+
+          <h2 id="retention"><a href="#retention">4. Retention and local recovery</a></h2>
+          <p>Waraq retains account records and synced study material to provide your account. Recently Deleted holds recoverable copies of deleted boards on the device for up to 30 days, with cleanup when the library runs. You can permanently remove them sooner. Narration may be reused from memory during the session. Revoking consent or signing out clears that cache.</p>
+          <p>Provider logs, quota counters, payment records and backups can have separate retention periods. Contact the privacy address above to request details or removal.</p>
+
+          <h2 id="rights"><a href="#rights">5. Saudi privacy rights</a></h2>
+          <p>Contact the Data Controller about the purposes of processing, access, copies, correction, withdrawal of consent or destruction of your information under the Saudi Personal Data Protection Law (PDPL). You can also submit a complaint to the <a href="https://dgp.sdaia.gov.sa/">Saudi Data &amp; AI Authority (SDAIA)</a>.</p>
+
+          <h2 id="deletion"><a href="#deletion">6. Account deletion</a></h2>
+          <p>Choose <strong>Delete Account</strong> in Settings. Apple sign-in may require fresh authorization. Once the request is accepted, Waraq removes this account’s local library on this device. If removal of cloud files or the account is delayed, Waraq queues retries. For status or assistance, email <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>. Unused credits, including purchased credits, are permanently removed. Copies in other libraries, on other devices or in exports remain. Cancel App Store subscriptions separately.</p>
+
+          <h2 id="locations"><a href="#locations">7. Processing locations</a></h2>
+          <p>Cloud providers may process data outside Saudi Arabia. Contact us for information about processing locations, applicable safeguards and provider retention before sending material.</p>
+
+          <h2 id="age"><a href="#age">8. Age and access</a></h2>
+          <p>Cloud accounts and cloud AI are for people aged 18 or older. The app asks for an age range and a separate AI consent decision. The app may also ask Apple for your Apple Account’s age range, for example where the law requires it; it keeps only whether you are under 18, on your device, and never sends that to our servers or to anyone else. Anyone under 18 may use only the offline demo. Contact us if you believe a minor has sent information to the cloud.</p>
+          <h2 id="related"><a href="#related">9. Related Policies &amp; Contact</a></h2>
+          <p>Please also review our <a href="../terms/">Terms of Service</a> (hosted at <a href="https://waraq.alboainin.com/terms">https://waraq.alboainin.com/terms</a>). For privacy requests, Saudi PDPL inquiries, or data erasure assistance, email our Privacy Contact at <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>.</p>
+        </div>
       </div>
-
-      <h2>2. Information Waraq uses</h2>
-      <ul>
-        <li>Waraq stores notebooks, drawings, imported materials and preferences on your device. An older or guest library can be copied into an account after device authentication. The source library remains separate.</li>
-        <li>When you sign in, Waraq uses an account identifier, display name, sign-in details and email where supplied. On paid plans, cloud sync can upload boards, imported documents and attachments.</li>
-        <li>To manage subscriptions and usage, Waraq processes purchase records, plan status, signed transactions, credit balances, credit purchases and refunds, feature counts, timestamps and estimated costs. A separate SHA-256 installation hash helps enforce free allowances. It can persist after sign-out or account deletion.</li>
-      </ul>
-
-      <h2>3. Cloud services and your choices</h2>
-      <ul>
-        <li>Supabase provides account, database, file storage and server functions. Apple handles App Store purchases and optional Sign in with Apple.</li>
-        <li>When you permit cloud AI, the Google Gemini API may receive relevant questions, recent conversation, study context, document excerpts, selected or visible canvas images, narration text, voice audio and transcripts. What is sent depends on the feature. Avoid including sensitive information.</li>
-        <li>Live dictation uses Apple’s speech recognition. It runs on your device when the device supports it for your language. Otherwise Apple may receive the audio to transcribe it.</li>
-        <li>When web search is enabled, queries may go to Tavily or Brave. A query may contain details from your question.</li>
-        <li>You can withdraw permission for future AI requests in Settings. This does not turn off separate account sync. The offline demo uses sample responses.</li>
-      </ul>
-
-      <h2>4. Retention and local recovery</h2>
-      <p>Waraq retains account records and synced study material to provide your account. Recently Deleted holds recoverable copies of deleted boards on the device for up to 30 days, with cleanup when the library runs. You can permanently remove them sooner. Narration may be reused from memory during the session. Revoking consent or signing out clears that cache.</p>
-      <p>Provider logs, quota counters, payment records and backups can have separate retention periods. Contact the privacy address above to request details or removal.</p>
-
-      <h2>5. Saudi privacy rights</h2>
-      <p>Contact the Data Controller about the purposes of processing, access, copies, correction, withdrawal of consent or destruction of your information under the Saudi Personal Data Protection Law (PDPL). You can also submit a complaint to the <a href="https://dgp.sdaia.gov.sa/">Saudi Data &amp; AI Authority (SDAIA)</a>.</p>
-
-      <h2>6. Account deletion</h2>
-      <p>Choose <strong>Delete Account</strong> in Settings. Apple sign-in may require fresh authorization. Once the request is accepted, Waraq removes this account’s local library on this device. If removal of cloud files or the account is delayed, Waraq queues retries. For status or assistance, email <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>. Unused credits, including purchased credits, are permanently removed. Copies in other libraries, on other devices or in exports remain. Cancel App Store subscriptions separately.</p>
-
-      <h2>7. Processing locations</h2>
-      <p>Cloud providers may process data outside Saudi Arabia. Contact us for information about processing locations, applicable safeguards and provider retention before sending material.</p>
-
-      <h2>8. Age and access</h2>
-      <p>Cloud accounts and cloud AI are for people aged 18 or older. The app asks for an age range and a separate AI consent decision. The app may also ask Apple for your Apple Account’s age range, for example where the law requires it; it keeps only whether you are under 18, on your device, and never sends that to our servers or to anyone else. Anyone under 18 may use only the offline demo. Contact us if you believe a minor has sent information to the cloud.</p>
-      <h2>9. Related Policies &amp; Contact</h2>
-      <p>Please also review our <a href="../terms/">Terms of Service</a> (hosted at <a href="https://waraq.alboainin.com/terms">https://waraq.alboainin.com/terms</a>). For privacy requests, Saudi PDPL inquiries, or data erasure assistance, email our Privacy Contact at <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>.</p>
     </section>
 
-    <section id="ar" class="doc" lang="ar-SA" dir="rtl">
-      <h1>سياسة الخصوصية</h1>
-      <p class="meta">سارية من 31 ديسمبر 2026</p>
-      <p>توضّح هذه السياسة كيفية التعامل مع الدفاتر المحلية والمزامنة السحابية الاختيارية والاشتراكات والشرح الذكي. لا يبيع ورق مواد الدراسة ولا يتتبّع المستخدمين عبر التطبيقات والمواقع الأخرى للإعلانات.</p>
-      <h2>1. هوية جهة التحكم وبيانات التواصل داخل المملكة</h2>
-      <div class="callout">
-        <strong>جهة التحكم في البيانات:</strong> المطوّر الفردي المستقل لتطبيق ورق (الرياض، المملكة العربية السعودية)<br />
-        <strong>الاختصاص المكاني:</strong> الرياض، المملكة العربية السعودية<br />
-        <strong>جهة التواصل للخصوصية (طلبات نظام PDPL):</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a><br />
-        <strong>الدعم الفني:</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a> • <a href="https://waraq.alboainin.com/support">https://waraq.alboainin.com/support</a>
+    <section id="ar" data-l="ar" class="doc" lang="ar-SA" dir="rtl">
+      <header class="lead">
+        <h1>سياسة الخصوصية</h1>
+        <p class="meta">سارية من 31 ديسمبر 2026</p>
+      </header>
+      <div class="columns">
+        <nav class="contents" aria-label="المحتويات">
+          <button type="button" aria-expanded="false"><span class="now">المحتويات</span></button>
+          <ol>
+            <li><a href="#ar-controller"><span class="n">1</span> <span>هوية جهة التحكم وبيانات التواصل داخل المملكة</span></a></li>
+            <li><a href="#ar-information"><span class="n">2</span> <span>المعلومات التي يستخدمها ورق</span></a></li>
+            <li><a href="#ar-cloud"><span class="n">3</span> <span>الخدمات السحابية وخياراتك</span></a></li>
+            <li><a href="#ar-retention"><span class="n">4</span> <span>الاحتفاظ والاسترجاع المحلي</span></a></li>
+            <li><a href="#ar-rights"><span class="n">5</span> <span>حقوقك في المملكة العربية السعودية</span></a></li>
+            <li><a href="#ar-deletion"><span class="n">6</span> <span>حذف الحساب</span></a></li>
+            <li><a href="#ar-locations"><span class="n">7</span> <span>مواقع المعالجة</span></a></li>
+            <li><a href="#ar-age"><span class="n">8</span> <span>العمر وإتاحة الخدمة</span></a></li>
+            <li><a href="#ar-related"><span class="n">9</span> <span>السياسات ذات الصلة والتواصل</span></a></li>
+          </ol>
+        </nav>
+        <div class="text">
+          <p>توضّح هذه السياسة كيفية التعامل مع الدفاتر المحلية والمزامنة السحابية الاختيارية والاشتراكات والشرح الذكي. لا يبيع ورق مواد الدراسة ولا يتتبّع المستخدمين عبر التطبيقات والمواقع الأخرى للإعلانات.</p>
+          <h2 id="ar-controller"><a href="#ar-controller">1. هوية جهة التحكم وبيانات التواصل داخل المملكة</a></h2>
+          <div class="callout">
+            <strong>جهة التحكم في البيانات:</strong> المطوّر الفردي المستقل لتطبيق ورق (الرياض، المملكة العربية السعودية)<br />
+            <strong>الاختصاص المكاني:</strong> الرياض، المملكة العربية السعودية<br />
+            <strong>جهة التواصل للخصوصية (طلبات نظام PDPL):</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a><br />
+            <strong>الدعم الفني:</strong> <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a> • <a href="https://waraq.alboainin.com/support#ar">https://waraq.alboainin.com/support</a>
+          </div>
+
+          <h2 id="ar-information"><a href="#ar-information">2. المعلومات التي يستخدمها ورق</a></h2>
+          <ul>
+            <li>يخزّن ورق الدفاتر والرسومات والملفات المستوردة والتفضيلات على جهازك. يمكنك نسخ محتوى مكتبة قديمة أو مكتبة الضيف إلى حسابك بعد التحقّق على الجهاز. تبقى المكتبة الأصلية منفصلة.</li>
+            <li>عند تسجيل الدخول يستخدم ورق معرّف الحساب والاسم الظاهر وبيانات الدخول والبريد الإلكتروني إن توفّر. في الباقات المدفوعة قد ترفع المزامنة السحابية اللوحات والملفات المستوردة والمرفقات.</li>
+            <li>لإدارة الاشتراكات والاستخدام يعالج ورق سجلات الشراء وحالة الباقة والمعاملات الموقّعة ورصيد النقاط وعمليات شرائها واستردادها وعدّادات الميزات والأوقات والتكاليف المقدّرة. تساعد بصمة تثبيت منفصلة بتقنية SHA-256 في تطبيق الحصص المجانية، وقد تبقى بعد تسجيل الخروج أو حذف الحساب.</li>
+          </ul>
+
+          <h2 id="ar-cloud"><a href="#ar-cloud">3. الخدمات السحابية وخياراتك</a></h2>
+          <ul>
+            <li>يوفّر Supabase خدمات الحسابات وقواعد البيانات وتخزين الملفات ووظائف الخادم. تتولّى Apple عمليات الشراء وتسجيل الدخول الاختياري عبر Apple.</li>
+            <li>عند موافقتك على الذكاء الاصطناعي السحابي، قد تتلقى Google Gemini API أسئلة ومحادثات حديثة وسياق الدراسة ومقتطفات الملفات وصور اللوحة المحددة أو الظاهرة ونص السرد والصوت وتفريغه. يعتمد ما يُرسل على الميزة المستخدمة. تجنّب تضمين المعلومات الحسّاسة.</li>
+            <li>يستخدم الإملاء المباشر خدمة التعرّف على الكلام من Apple. تعمل على جهازك إذا كان يدعمها للغتك، وإلا فقد تتلقى Apple الصوت لتحويله إلى نص.</li>
+            <li>عند تفعيل البحث قد تُرسل الاستعلامات إلى Tavily أو Brave، وقد تتضمن تفاصيل من سؤالك.</li>
+            <li>يمكنك سحب الموافقة على طلبات الذكاء الاصطناعي اللاحقة من الإعدادات. لا يوقف ذلك مزامنة الحساب المنفصلة. تستخدم التجربة المحلية إجابات نموذجية.</li>
+          </ul>
+
+          <h2 id="ar-retention"><a href="#ar-retention">4. الاحتفاظ والاسترجاع المحلي</a></h2>
+          <p>يحتفظ ورق بسجلات الحساب والمحتوى المتزامن لتقديم الخدمة. تُحفظ نسخ اللوحات القابلة للاسترجاع في «المحذوفة مؤخراً» لمدة تصل إلى 30 يوماً، ويجري التنظيف عند تشغيل المكتبة. يمكنك حذفها نهائياً قبل ذلك. قد يعاد استخدام السرد الصوتي من الذاكرة أثناء الجلسة. تُمسح هذه الذاكرة عند سحب الموافقة أو تسجيل الخروج.</p>
+          <p>قد تختلف مدد الاحتفاظ بسجلات المزوّدين وعدّادات الحصص وسجلات الدفع والنسخ الاحتياطية. لطلب التفاصيل أو الحذف تواصل مع جهة الخصوصية أعلاه.</p>
+
+          <h2 id="ar-rights"><a href="#ar-rights">5. حقوقك في المملكة العربية السعودية</a></h2>
+          <p>تواصل مع جهة التحكم بشأن أغراض المعالجة أو الوصول إلى بياناتك أو الحصول على نسخة أو التصحيح أو سحب الموافقة أو الإتلاف وفقاً لنظام حماية البيانات الشخصية. يمكنك أيضاً تقديم شكوى إلى <a href="https://dgp.sdaia.gov.sa/">الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)</a>.</p>
+
+          <h2 id="ar-deletion"><a href="#ar-deletion">6. حذف الحساب</a></h2>
+          <p>اختر <strong>حذف الحساب</strong> من الإعدادات. قد تحتاج إلى إعادة التحقّق عبر Apple. بعد قبول الطلب يحذف ورق مكتبة هذا الحساب من الجهاز الحالي. إذا تأخر حذف الملفات السحابية أو الحساب، يعيد ورق المحاولة. للاستفسار عن الطلب راسل <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>. تُزال النقاط غير المستخدمة نهائياً، بما فيها النقاط المشتراة. تبقى النسخ في المكتبات والأجهزة الأخرى والملفات المصدّرة. ألغِ اشتراكات App Store بشكل منفصل.</p>
+
+          <h2 id="ar-locations"><a href="#ar-locations">7. مواقع المعالجة</a></h2>
+          <p>قد يعالج مزوّدو الخدمات السحابية البيانات خارج المملكة العربية السعودية. تواصل معنا قبل الإرسال للاستفسار عن مواقع المعالجة والضمانات ومدد الاحتفاظ.</p>
+
+          <h2 id="ar-age"><a href="#ar-age">8. العمر وإتاحة الخدمة</a></h2>
+          <p>الحسابات والذكاء الاصطناعي السحابي لمن يبلغون 18 عاماً فأكثر. يطلب التطبيق تحديد الفئة العمرية، ثم موافقة منفصلة للذكاء الاصطناعي. وقد يطلب التطبيق من Apple الفئة العمرية لحساب Apple، مثلاً حيث يشترط النظام ذلك، ولا يحتفظ إلا بمعلومة ما إذا كان عمرك أقل من 18 عاماً، على جهازك فقط، ولا يرسلها إلى خوادمنا ولا إلى أي جهة أخرى. تتاح لمن هم دون 18 عاماً التجربة المحلية فقط. تواصل معنا إذا كنت تعتقد أن قاصراً أرسل معلومات إلى السحابة.</p>
+          <h2 id="ar-related"><a href="#ar-related">9. السياسات ذات الصلة والتواصل</a></h2>
+          <p>يُرجى أيضاً الاطلاع على <a href="../terms/#ar">شروط الاستخدام</a> (المتاحة على <a href="https://waraq.alboainin.com/terms#ar">https://waraq.alboainin.com/terms</a>). للاستفسارات أو طلبات ممارسة حقوقك وفق نظام حماية البيانات الشخصية السعودي، يرجى مراسلة جهة التواصل للخصوصية عبر: <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>.</p>
+        </div>
       </div>
-
-      <h2>2. المعلومات التي يستخدمها ورق</h2>
-      <ul>
-        <li>يخزّن ورق الدفاتر والرسومات والملفات المستوردة والتفضيلات على جهازك. يمكنك نسخ محتوى مكتبة قديمة أو مكتبة الضيف إلى حسابك بعد التحقّق على الجهاز. تبقى المكتبة الأصلية منفصلة.</li>
-        <li>عند تسجيل الدخول يستخدم ورق معرّف الحساب والاسم الظاهر وبيانات الدخول والبريد الإلكتروني إن توفّر. في الباقات المدفوعة قد ترفع المزامنة السحابية اللوحات والملفات المستوردة والمرفقات.</li>
-        <li>لإدارة الاشتراكات والاستخدام يعالج ورق سجلات الشراء وحالة الباقة والمعاملات الموقّعة ورصيد النقاط وعمليات شرائها واستردادها وعدّادات الميزات والأوقات والتكاليف المقدّرة. تساعد بصمة تثبيت منفصلة بتقنية SHA-256 في تطبيق الحصص المجانية، وقد تبقى بعد تسجيل الخروج أو حذف الحساب.</li>
-      </ul>
-
-      <h2>3. الخدمات السحابية وخياراتك</h2>
-      <ul>
-        <li>يوفّر Supabase خدمات الحسابات وقواعد البيانات وتخزين الملفات ووظائف الخادم. تتولّى Apple عمليات الشراء وتسجيل الدخول الاختياري عبر Apple.</li>
-        <li>عند موافقتك على الذكاء الاصطناعي السحابي، قد تتلقى Google Gemini API أسئلة ومحادثات حديثة وسياق الدراسة ومقتطفات الملفات وصور اللوحة المحددة أو الظاهرة ونص السرد والصوت وتفريغه. يعتمد ما يُرسل على الميزة المستخدمة. تجنّب تضمين المعلومات الحسّاسة.</li>
-        <li>يستخدم الإملاء المباشر خدمة التعرّف على الكلام من Apple. تعمل على جهازك إذا كان يدعمها للغتك، وإلا فقد تتلقى Apple الصوت لتحويله إلى نص.</li>
-        <li>عند تفعيل البحث قد تُرسل الاستعلامات إلى Tavily أو Brave، وقد تتضمن تفاصيل من سؤالك.</li>
-        <li>يمكنك سحب الموافقة على طلبات الذكاء الاصطناعي اللاحقة من الإعدادات. لا يوقف ذلك مزامنة الحساب المنفصلة. تستخدم التجربة المحلية إجابات نموذجية.</li>
-      </ul>
-
-      <h2>4. الاحتفاظ والاسترجاع المحلي</h2>
-      <p>يحتفظ ورق بسجلات الحساب والمحتوى المتزامن لتقديم الخدمة. تُحفظ نسخ اللوحات القابلة للاسترجاع في «المحذوفة مؤخراً» لمدة تصل إلى 30 يوماً، ويجري التنظيف عند تشغيل المكتبة. يمكنك حذفها نهائياً قبل ذلك. قد يعاد استخدام السرد الصوتي من الذاكرة أثناء الجلسة. تُمسح هذه الذاكرة عند سحب الموافقة أو تسجيل الخروج.</p>
-      <p>قد تختلف مدد الاحتفاظ بسجلات المزوّدين وعدّادات الحصص وسجلات الدفع والنسخ الاحتياطية. لطلب التفاصيل أو الحذف تواصل مع جهة الخصوصية أعلاه.</p>
-
-      <h2>5. حقوقك في المملكة العربية السعودية</h2>
-      <p>تواصل مع جهة التحكم بشأن أغراض المعالجة أو الوصول إلى بياناتك أو الحصول على نسخة أو التصحيح أو سحب الموافقة أو الإتلاف وفقاً لنظام حماية البيانات الشخصية. يمكنك أيضاً تقديم شكوى إلى <a href="https://dgp.sdaia.gov.sa/">الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)</a>.</p>
-
-      <h2>6. حذف الحساب</h2>
-      <p>اختر <strong>حذف الحساب</strong> من الإعدادات. قد تحتاج إلى إعادة التحقّق عبر Apple. بعد قبول الطلب يحذف ورق مكتبة هذا الحساب من الجهاز الحالي. إذا تأخر حذف الملفات السحابية أو الحساب، يعيد ورق المحاولة. للاستفسار عن الطلب راسل <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>. تُزال النقاط غير المستخدمة نهائياً، بما فيها النقاط المشتراة. تبقى النسخ في المكتبات والأجهزة الأخرى والملفات المصدّرة. ألغِ اشتراكات App Store بشكل منفصل.</p>
-
-      <h2>7. مواقع المعالجة</h2>
-      <p>قد يعالج مزوّدو الخدمات السحابية البيانات خارج المملكة العربية السعودية. تواصل معنا قبل الإرسال للاستفسار عن مواقع المعالجة والضمانات ومدد الاحتفاظ.</p>
-
-      <h2>8. العمر وإتاحة الخدمة</h2>
-      <p>الحسابات والذكاء الاصطناعي السحابي لمن يبلغون 18 عاماً فأكثر. يطلب التطبيق تحديد الفئة العمرية، ثم موافقة منفصلة للذكاء الاصطناعي. وقد يطلب التطبيق من Apple الفئة العمرية لحساب Apple، مثلاً حيث يشترط النظام ذلك، ولا يحتفظ إلا بمعلومة ما إذا كان عمرك أقل من 18 عاماً، على جهازك فقط، ولا يرسلها إلى خوادمنا ولا إلى أي جهة أخرى. تتاح لمن هم دون 18 عاماً التجربة المحلية فقط. تواصل معنا إذا كنت تعتقد أن قاصراً أرسل معلومات إلى السحابة.</p>
-      <h2>9. السياسات ذات الصلة والتواصل</h2>
-      <p>يُرجى أيضاً الاطلاع على <a href="../terms/#ar">شروط الاستخدام</a> (المتاحة على <a href="https://waraq.alboainin.com/terms">https://waraq.alboainin.com/terms</a>). للاستفسارات أو طلبات ممارسة حقوقك وفق نظام حماية البيانات الشخصية السعودي، يرجى مراسلة جهة التواصل للخصوصية عبر: <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>.</p>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
+    <div class="wrap" data-l="en">
+      <nav aria-label="More">
+        <a href="../support/">Support</a>
+        <a href="../privacy/" aria-current="page">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>
+      </nav>
       <p>&copy; 2026 Independent Individual Developer of Waraq. All rights reserved.</p>
-      <p lang="ar" dir="rtl">جميع الحقوق محفوظة للمطوّر الفردي المستقل لتطبيق ورق.</p>
+    </div>
+    <div class="wrap" data-l="ar" lang="ar-SA" dir="rtl">
+      <nav aria-label="المزيد">
+        <a href="../support/#ar">الدعم</a>
+        <a href="../privacy/#ar" aria-current="page">الخصوصية</a>
+        <a href="../terms/#ar">الشروط</a>
+        <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>
+      </nav>
+      <p>جميع الحقوق محفوظة للمطوّر الفردي المستقل لتطبيق ورق.</p>
     </div>
   </footer>
 </body>
