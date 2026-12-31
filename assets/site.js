@@ -88,7 +88,7 @@ const APP_STORE_URL = "";
         event.preventDefault();
         const language = link.hash === "#ar" ? "ar" : "en";
         const target = scrollY > innerHeight * 0.5 ? samePlace(language) : null;
-        history.pushState(null, "", link.hash);
+        history.pushState(history.state, "", link.hash); // the confirmation page keeps its outcome in the state
         setLanguage(language);
         if (button && menu) setMenu(false);
         if (target) target.scrollIntoView();

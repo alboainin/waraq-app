@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-ar="تأكيد البريد · ورق">Email confirmation · Waraq</title>
   <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <!-- The sha256 is of the script below. After changing it, the Deno site test prints the new one. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y/dgdHoZFmO3LLB6icsCcP3ML9n/WfVqLJBzF4CDGwM='; style-src 'self'; img-src 'self' data:; connect-src https://atpyfrclfhpvmzxtrasd.supabase.co; base-uri 'none'; form-action 'none'" />
   <link rel="canonical" href="https://waraq.alboainin.com/confirmed/" />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="apple-touch-icon" href="../assets/icon.png" />
@@ -12,13 +15,47 @@
   <link rel="stylesheet" href="../assets/pages.css" />
   <script src="../assets/site.js"></script>
   <script>
-    // A failed link arrives with an error. Keep only that fact, in the query, where changing the language or refreshing leaves it.
-    // A good one arrives with sign-in tokens. Either way, clear the rest from the address and history.
-    if (/[#?&]error(_\w+)?=/.test(location.search + location.hash)) {
-      document.documentElement.classList.add("expired");
-      history.replaceState(null, "", location.pathname + "?error=1" + (/^#(ar|en)$/.test(location.hash) ? location.hash : ""));
+    // The email's link brings a token_hash after the #, a part browsers never send to the web host. The page takes it out of the
+    // address at once, keeps it only in memory, and trades it for a confirmation when the visitor taps the button. Opening the
+    // page, or scanning it with scripts on, uses nothing up. Links from older emails arrive already checked, with sign-in tokens or an error.
+    {
+      const root = document.documentElement;
+      let token = null;
+      // The outcome is kept in the history entry, not in the address, so it lasts through a refresh and nobody can link to it.
+      const show = (state) => {
+        root.dataset.link = state;
+        history.replaceState({ link: state }, "", location.pathname + (root.dataset.lang ? `#${root.dataset.lang}` : ""));
+      };
+      const read = () => {
+        const link = new URLSearchParams(location.hash.slice(1)), before = history.state?.link;
+        token = link.get("type") === "email" ? link.get("token_hash") : null;
+        if (/[#?&]error(_\w+)?=/.test(location.search + location.hash)) show("expired");
+        else if (link.get("access_token") && link.get("type") === "signup") show("confirmed");
+        else if (token) show("ready");
+        else show(before === "confirmed" || before === "expired" ? before : "incomplete");
+      };
+      const confirm = async () => {
+        if (!token || root.dataset.link === "checking") return;
+        const tried = token;
+        const answer = (state) => { if (token === tried) show(state); }; // unless another link was opened here meanwhile
+        show("checking");
+        document.getElementById("main").focus();
+        try {
+          const { ok, status } = await fetch("https://atpyfrclfhpvmzxtrasd.supabase.co/auth/v1/verify", {
+            method: "POST",
+            headers: { "apikey": "sb_publishable_N1BbU5pwd21jjRZsrBC9_A_odSlqUWX", "Content-Type": "application/json" }, // The public key, the same one the app ships with.
+            body: JSON.stringify({ type: "signup", token_hash: tried }), // "email" would also use up a password reset
+            cache: "no-store", credentials: "omit",
+            signal: AbortSignal.timeout?.(15000),
+          }); // The reply holds a session. It is never read: people sign in inside the app.
+          // Too many tries, or the server is down: the link may still be good.
+          answer(ok ? "confirmed" : [400, 403, 422].includes(status) ? "expired" : "offline");
+        } catch { answer("offline"); }
+      };
+      read();
+      addEventListener("hashchange", () => { if (location.hash.includes("=")) read(); }); // a link pasted into this same tab
+      addEventListener("click", (event) => { if (event.target.closest?.("[data-confirm]")) confirm(); });
     }
-    else if (/=/.test(location.search + location.hash)) history.replaceState(null, "", location.pathname);
   </script>
 </head>
 <body>
@@ -57,7 +94,17 @@
   </header>
 
   <main id="main" class="wrap docs" tabindex="-1">
-    <section id="en" data-l="en" class="doc letter" lang="en" dir="ltr">
+    <section id="en" data-l="en" class="doc letter" lang="en" dir="ltr" aria-live="polite">
+      <div class="if-ready">
+        <h1>Confirm your email</h1>
+        <p>One last tap and your account is ready.</p>
+        <button class="button" type="button" data-confirm>Confirm my email</button>
+      </div>
+      <div class="if-checking">
+        <svg class="tick" viewBox="0 0 100 20" aria-hidden="true"><path pathLength="1" d="M4 12c9-9 15-9 20-1s11 8 18 0 13-8 19 0 12 8 18 0 10-7 17-3" /></svg>
+        <h1>Checking your link</h1>
+        <p>This takes a moment. Keep this page open.</p>
+      </div>
       <div class="if-confirmed">
         <svg class="tick" viewBox="0 0 100 78" aria-hidden="true"><path pathLength="1" d="M6 44c8 6 17 16 24 28C44 44 64 20 94 6" /></svg>
         <h1>Your email is confirmed</h1>
@@ -67,25 +114,55 @@
         <h1>This link has expired or was already used</h1>
         <p>If you already confirmed, just sign in. Otherwise, create your account again in Waraq with the same email and password, and we will send a new link.</p>
       </div>
+      <div class="if-offline">
+        <h1>We couldn’t check your link</h1>
+        <p>Check your internet connection, then try again.</p>
+        <button class="button" type="button" data-confirm>Try again</button>
+        <p>Still not working? Write to <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a>.</p>
+      </div>
+      <div class="if-incomplete">
+        <h1>Open the link again</h1>
+        <p>Go back to the email and tap the button, or copy the whole address.</p>
+      </div>
       <div class="if-unsure">
-        <h1>Go back to Waraq and sign in</h1>
-        <p>If that doesn’t work, create your account again in Waraq with the same email and password, and we will send a new link.</p>
+        <h1>This page needs JavaScript</h1>
+        <p>Turn on JavaScript or open the link in another browser to confirm your email. If you already confirmed, go back to Waraq and sign in.</p>
       </div>
     </section>
 
-    <section id="ar" data-l="ar" class="doc letter" lang="ar-SA" dir="rtl">
+    <section id="ar" data-l="ar" class="doc letter" lang="ar-SA" dir="rtl" aria-live="polite">
+      <div class="if-ready">
+        <h1>أكّد بريدك</h1>
+        <p>باقي ضغطة وحدة ويجهز حسابك.</p>
+        <button class="button" type="button" data-confirm>أكّد بريدي</button>
+      </div>
+      <div class="if-checking">
+        <svg class="tick" viewBox="0 0 100 20" aria-hidden="true"><path pathLength="1" d="M4 12c9-9 15-9 20-1s11 8 18 0 13-8 19 0 12 8 18 0 10-7 17-3" /></svg>
+        <h1>نتحقق من الرابط</h1>
+        <p>لحظة بس. لا تقفل الصفحة.</p>
+      </div>
       <div class="if-confirmed">
         <svg class="tick" viewBox="0 0 100 78" aria-hidden="true"><path pathLength="1" d="M6 44c8 6 17 16 24 28C44 44 64 20 94 6" /></svg>
         <h1>تم تأكيد بريدك الإلكتروني</h1>
-        <p>ارجع إلى ورق وسجّل الدخول.</p>
+        <p>ارجع لورق وسجّل دخولك.</p>
       </div>
       <div class="if-expired">
         <h1>انتهت صلاحية هذا الرابط أو سبق استخدامه</h1>
-        <p>إذا سبق أن أكّدت بريدك، فسجّل الدخول مباشرة. وإلا فأنشئ حسابك مرة أخرى في ورق بالبريد وكلمة المرور نفسيهما، وسنرسل لك رابطاً جديداً.</p>
+        <p>إذا أكّدت بريدك من قبل، سجّل دخولك على طول. وإذا لا، أنشئ حسابك من جديد في ورق بنفس البريد وكلمة المرور، ونرسل لك رابط جديد.</p>
+      </div>
+      <div class="if-offline">
+        <h1>تعذّر التحقق من الرابط</h1>
+        <p>تأكد من الإنترنت وجرّب مرة ثانية.</p>
+        <button class="button" type="button" data-confirm>جرّب مرة ثانية</button>
+        <p>ما زبط؟ راسلنا على <a href="mailto:waraq@alboainin.com">waraq@alboainin.com</a></p>
+      </div>
+      <div class="if-incomplete">
+        <h1>افتح الرابط من جديد</h1>
+        <p>ارجع للرسالة واضغط الزر، أو انسخ العنوان كامل.</p>
       </div>
       <div class="if-unsure">
-        <h1>ارجع إلى ورق وسجّل الدخول</h1>
-        <p>إذا لم ينجح ذلك، فأنشئ حسابك مرة أخرى في ورق بالبريد وكلمة المرور نفسيهما، وسنرسل لك رابطاً جديداً.</p>
+        <h1>هذه الصفحة تحتاج إلى JavaScript</h1>
+        <p>فعّل JavaScript أو افتح الرابط في متصفح ثاني عشان تأكّد بريدك. وإذا أكّدته من قبل، ارجع لورق وسجّل دخولك.</p>
       </div>
     </section>
   </main>
