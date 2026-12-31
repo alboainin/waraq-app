@@ -37,7 +37,8 @@ html:not([data-lang]) .try { display: none; }
 
 /* Slides: the picture leaves the page on the far side */
 .slide { margin-top: var(--s-5); margin-inline: clamp(0px, 9vw, 150px) calc((100vw - min(100vw, 1200px)) / -2 - 24px); padding: clamp(14px, 2.4vw, 36px); padding-inline-end: 0; background: #FFFFFF; border-radius: var(--r-m) 0 0 var(--r-m); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
-[dir="rtl"] .slide { border-radius: 0 var(--r-m) var(--r-m) 0; }
+/* The Arabic picture brings its own margin: the highlight runs off the edge of the slide. */
+[dir="rtl"] .slide { padding-inline-start: 0; border-radius: 0 var(--r-m) var(--r-m) 0; overflow: hidden; }
 .slide img { display: block; width: 100%; height: auto; }
 
 /* Practice: one question, answered with a tap */
@@ -113,6 +114,7 @@ html:not([data-lang]) .try { display: none; }
 /* Too narrow for the whole slide: only the half with the notes, every word whole, inside the margins. */
 @media (max-width: 700px) {
   .slide, [dir="rtl"] .slide { margin-inline: 0; padding: 14px; border-radius: var(--r-m); }
+  [dir="rtl"] .slide { padding-inline-start: 0; }
   .slide img { width: 100%; }
 }
 @media (max-width: 620px) {
