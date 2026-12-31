@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email confirmation · Waraq | تأكيد البريد · ورق</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://waraq.alboainin.com/confirmed/" />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="apple-touch-icon" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script>
+    // A failed link arrives with an error. A good one arrives with sign-in tokens, so clear them from the address and history.
+    if (/[#?&]error(_\w+)?=/.test(location.search + location.hash)) document.documentElement.classList.add("expired");
+    else if (/=/.test(location.search + location.hash)) history.replaceState(null, "", location.pathname);
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="32" height="32" />Waraq <span lang="ar">ورق</span></a>
+      <nav aria-label="Main">
+        <a href="#en">English</a>
+        <a href="#ar"><span lang="ar" dir="rtl">العربية</span></a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap docs">
+    <section id="en" class="doc" lang="en" dir="ltr">
+      <div class="if-confirmed">
+        <h1>Your email is confirmed</h1>
+        <p>Go back to Waraq and sign in.</p>
+      </div>
+      <div class="if-expired">
+        <h1>This link has expired or was already used</h1>
+        <p>If you already confirmed, just sign in. Otherwise, create your account again in Waraq with the same email and password, and we will send a new link.</p>
+      </div>
+    </section>
+
+    <section id="ar" class="doc" lang="ar-SA" dir="rtl">
+      <div class="if-confirmed">
+        <h1>تم تأكيد بريدك الإلكتروني</h1>
+        <p>ارجع إلى ورق وسجّل الدخول.</p>
+      </div>
+      <div class="if-expired">
+        <h1>انتهت صلاحية هذا الرابط أو سبق استخدامه</h1>
+        <p>إذا سبق أن أكّدت بريدك، فسجّل الدخول مباشرة. وإلا فأنشئ حسابك مرة أخرى في ورق بالبريد وكلمة المرور نفسيهما، وسنرسل لك رابطاً جديداً.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>&copy; 2026 Independent Individual Developer of Waraq. All rights reserved.</p>
+      <p lang="ar" dir="rtl">جميع الحقوق محفوظة للمطوّر الفردي المستقل لتطبيق ورق.</p>
+    </div>
+  </footer>
+</body>
+</html>
